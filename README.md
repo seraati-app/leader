@@ -59,8 +59,9 @@ then open <http://localhost:8000>.
 
 Placeholder content that is not real yet:
 
-- **Company contact details**: `hello@leader.tech` and `0100 000 0000` appear in the
-  contact section and the footer of both pages. Replace them with real ones.
+- **Contact details**: the real ones are set now: `alshhatmhmd609@gmail.com`,
+  `+20 155 920 7844`, and `Loran, Alexandria, Egypt`, with the contact person
+  named in the contact card. If any value changes, search for the old one across all pages.
 - **The numbers** in the About section (`120+`, `8 yrs`, `90+`, `99%`) are set in
   `index.html` / `ar.html` on the `data-count` attributes.
 - **The three projects** in the Work section are examples, not real clients.
