@@ -6,10 +6,20 @@ internet connection needed to run it.
 
 ## Pages
 
-| File | Language | Direction |
+Arabic is the main version of the site. English sits on its own path and is linked
+from the globe button in the header.
+
+| Path | Language | Direction |
 |------|----------|-----------|
-| `index.html` | English (the delivered version) | LTR |
-| `ar.html` | Arabic translation, linked from the globe button | RTL |
+| `index.html` (site root) | Arabic, the main version | RTL |
+| `services/<name>.html` | Arabic service pages | RTL |
+| `en/index.html` | English home | LTR |
+| `en/services/<name>.html` | English service pages | LTR |
+| `ar.html`, `ar/services/<name>.html` | Old Arabic links, they redirect to the new paths | RTL |
+
+The globe button on every page points at the same page in the other language, so a
+visitor on the Arabic cybersecurity page lands on the English cybersecurity page, not
+the home page.
 
 ## Sections
 
@@ -37,17 +47,22 @@ internet connection needed to run it.
 ## Files
 
 ```
-index.html            English page
-ar.html               Arabic page
-styles.css            all styling (design tokens at the top)
-script.js             menu, scroll reveal, counters, form validation
-assets/fonts/         Cairo font (woff2, self-hosted)
-assets/favicon.svg    logo mark used as the browser icon
+index.html              Arabic home (site root)
+services/*.html         Arabic service pages (nine)
+en/index.html           English home
+en/services/*.html      English service pages (nine)
+ar.html, ar/services/   old Arabic paths, kept as redirects so old links still work
+styles.css              all styling (design tokens at the top)
+script.js               menu, scroll reveal, counters, form validation
+enhance.js              theme toggle, typing headline, canvas, counters, estimator
+img/                    photos used by the hero, About and Work sections
+*.woff2                 Cairo and Sora fonts, self-hosted
+favicon.svg             logo mark used as the browser icon
 ```
 
 ## Open it
 
-Double-click `index.html`, or from a terminal in this folder:
+Open `index.html` (Arabic) or `en/index.html` (English), or from a terminal in this folder:
 
 ```bash
 python3 -m http.server 8000
