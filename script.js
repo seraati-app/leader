@@ -5,7 +5,7 @@
    - active nav link on scroll
    - reveal on scroll
    - animated counters
-   - contact form validation (demo, nothing is sent)
+   - contact form validation, then the request opens in WhatsApp
    ========================================================================== */
 (function () {
   "use strict";
@@ -216,11 +216,34 @@
         return;
       }
 
+      var values = {};
+      fields.forEach(function (input) { values[input.id] = (input.value || "").trim(); });
+
+      var num = (document.documentElement.getAttribute("data-whatsapp") || "").replace(/\D/g, "");
+      if (!num || num === "201000000000") return;
+
+      var lines = isEnglish
+        ? [
+            "Hello Leader, I would like to request a service from the website:",
+            "- Name: " + values.name,
+            "- Phone or email: " + values.phone,
+            "- Service: " + values.service,
+            "- Details: " + values.message
+          ]
+        : [
+            "مرحبًا ليدر، عايز أطلب خدمة من الموقع:",
+            "- الاسم: " + values.name,
+            "- الموبايل أو الإيميل: " + values.phone,
+            "- الخدمة: " + values.service,
+            "- التفاصيل: " + values.message
+          ];
+
+      window.open("https://wa.me/" + num + "?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener");
       form.reset();
       if (success) {
         success.hidden = false;
         success.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" });
-        window.setTimeout(function () { success.hidden = true; }, 7000);
+        window.setTimeout(function () { success.hidden = true; }, 9000);
       }
     });
   }
