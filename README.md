@@ -80,3 +80,42 @@ to re-skin the whole site.
 
 كل البيانات (التليفون، الإيميل، الأرقام، المشاريع) أمثلة للعرض وليست حقيقية.
 نموذج التواصل لا يرسل بيانات لأي سيرفر.
+
+## Service pages
+
+Each service card on the home page opens its own page under `services/`:
+
+| Page | File |
+| --- | --- |
+| Web development | `services/web-development.html` |
+| Mobile applications | `services/mobile-applications.html` |
+| Cybersecurity | `services/cybersecurity.html` |
+| Networks & infrastructure | `services/networks-infrastructure.html` |
+| Cloud solutions | `services/cloud-solutions.html` |
+| IT support & maintenance | `services/it-support.html` |
+| Software & business systems | `services/business-systems.html` |
+| CCTV & surveillance | `services/cctv-surveillance.html` |
+| AI & automation | `services/ai-automation.html` |
+
+Each page has: a short intro, quick facts (timeline, team, pricing model), what is included,
+the step by step process with typical durations, what you receive, how it is priced,
+five questions and answers, and a short note listing the real providers whose published
+service descriptions informed the content.
+
+## Interaction layer (enhance.js)
+
+- Light / dark mode toggle in the header on every page. The choice is saved in the browser.
+- Typing effect on the hero headline (skipped when the visitor prefers reduced motion).
+- Animated network canvas behind the hero photo.
+- Key numbers under the hero count up when they scroll into view.
+- Technology marquee strip under the hero. Text names only, no company logos.
+- Five step process timeline.
+- Project estimator: type of work + size + add-ons produce an indicative range in EGP.
+- Floating WhatsApp button and the estimator button.
+
+### The WhatsApp number
+
+It is a placeholder on purpose. It is set in one place: the `data-whatsapp` attribute on the
+`<html>` tag of each page. While it is `201000000000`, both WhatsApp actions stay disabled and
+show a short note instead of opening a chat, so no visitor is sent to a stranger's number.
+Replace that value with the real number in all pages to switch them on.
