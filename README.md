@@ -115,7 +115,10 @@ service descriptions informed the content.
 
 ### The WhatsApp number
 
-It is a placeholder on purpose. It is set in one place: the `data-whatsapp` attribute on the
-`<html>` tag of each page. While it is `201000000000`, both WhatsApp actions stay disabled and
-show a short note instead of opening a chat, so no visitor is sent to a stranger's number.
-Replace that value with the real number in all pages to switch them on.
+The real number lives in one place: the `data-whatsapp` attribute on the `<html>` tag of each
+page (`201559207844`, international format with no plus or spaces). The floating button and the
+project estimator build their `wa.me` links from that value, and the footer phone shows the same
+number. To change it later, replace the value in every page.
+
+The script still guards the old placeholder (`201000000000`): if that value is ever set back, the
+buttons show a short note instead of opening a chat, so no visitor lands on a stranger's number.
